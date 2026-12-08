@@ -1158,6 +1158,268 @@ export const projects: StoredProject[] = [
     },
   },
   {
+    id: "unbiased-rating",
+    slug: "unbiased-rating",
+    title: "Unbiased Rating Calculation",
+    year: "2025",
+    role: t("Undergraduate thesis · Archived · v2 planned", "卒業論文 · アーカイブ · v2計画中"),
+    fields: ["AI / ML"],
+    stack: ["Python", "pandas", "scikit-learn", "TensorFlow / Keras", "BiLSTM", "Hugging Face Transformers", "BERT", "VADER", "NLTK"],
+    summary: t(
+      "Can review text reveal app ratings that don't match what users actually wrote? My undergraduate thesis, kept with a written audit of what I would fix.",
+      "レビューの本文から、書かれた内容と合わないアプリの評価を見つけられるか。卒業論文として取り組み、直すべき点の振り返りとあわせて公開しています。",
+    ),
+    featured: false,
+    projectOrder: 7,
+    hasCaseStudy: true,
+    confidentiality: "public",
+    links: [
+      {
+        type: "github",
+        label: t("Source (portfolio branch)", "ソースコード（portfolioブランチ）"),
+        url: "https://github.com/farisznafis/unbiased-rating-calculation/tree/portfolio",
+      },
+      {
+        type: "other",
+        label: t("Known issues", "既知の問題"),
+        url: "https://github.com/farisznafis/unbiased-rating-calculation/blob/portfolio/KNOWN_ISSUES.md",
+      },
+    ],
+    gallery: [
+      {
+        type: "image",
+        src: "/projects/unbiased-rating/training-curves.webp",
+        alt: t(
+          "Two line charts over 15 epochs. Left: training accuracy rises from 0.71 to 0.88 while validation accuracy stays between 0.80 and 0.83. Right: training loss falls from 1.28 to 0.30 while validation loss drifts up from 0.54 to about 0.63.",
+          "15エポックの折れ線グラフ2枚。左：学習精度は0.71から0.88へ上がる一方、検証精度は0.80〜0.83にとどまる。右：学習損失は1.28から0.30へ下がる一方、検証損失は0.54から約0.63へ上がっていく。",
+        ),
+        caption: t(
+          "Final model (vocabulary of 1,000 words). Validation accuracy flattens after epoch 3 while training accuracy keeps climbing: the model starts to overfit.",
+          "最終モデル（語彙1,000語）。学習精度が上がり続ける一方、検証精度は3エポック目以降横ばいで、過学習が始まっています。",
+        ),
+      },
+      {
+        type: "image",
+        src: "/projects/unbiased-rating/confusion-matrix-baseline.webp",
+        alt: t(
+          "Confusion matrix of true versus predicted stars, 1 to 5, on 1,240 test reviews with a 64-word vocabulary. The 2-star column is all zeros, and most 4-star reviews are predicted as 5 stars.",
+          "テストレビュー1,240件での実際の星と予測の星（1〜5）の混同行列（語彙64語）。星2の予測列はすべて0で、星4のレビューの多くが星5と予測されている。",
+        ),
+        caption: t(
+          "64-word vocabulary, test split: the model never predicts 2 stars.",
+          "語彙64語、テストデータ：星2を一度も予測していません。",
+        ),
+      },
+    ],
+    cover: {
+      type: "image",
+      src: "/projects/unbiased-rating/confusion-matrix-final.webp",
+      alt: t(
+        "Confusion matrix of true versus predicted stars, 1 to 5, on 1,240 test reviews with a 1,000-word vocabulary. Correct predictions on the diagonal: 218, 9, 17, 36 and 724.",
+        "テストレビュー1,240件での実際の星と予測の星（1〜5）の混同行列（語彙1,000語）。対角線上の正解数は218、9、17、36、724。",
+      ),
+      caption: t(
+        "Final model, 1,000-word vocabulary, test split: every class gets some correct predictions, but 2 and 3 stars stay weak.",
+        "最終モデル（語彙1,000語）、テストデータ：すべての星で正解が出るようになりましたが、星2と星3はまだ弱いままです。",
+      ),
+    },
+    initials: "UR",
+    tone: "accent",
+    caseStudy: {
+      overview: t(
+        "My solo undergraduate thesis in Computer Science at Universitas Gadjah Mada (2025). I filtered Google Play reviews with a pretrained BERT sentiment model, then trained an RNN-BiLSTM to predict a review's star rating from its text. The project is archived; the write-up below includes what I would fix.",
+        "ガジャマダ大学コンピュータサイエンス学科での卒業論文（2025年、個人）です。Google PlayのレビューをBERTの感情分析モデルで絞り込み、レビュー本文から星の数を予測するRNN-BiLSTMを学習させました。プロジェクトはアーカイブ済みで、以下に直すべき点もまとめています。",
+      ),
+      problem: t(
+        "On Google Play, a review's star rating sometimes contradicts its text: a glowing review left at one star, or a complaint left at five. These mismatches can distort an app's average rating, especially for smaller apps.",
+        "Google Playでは、星の数がレビュー本文と食い違うことがあります。絶賛しているのに星1、不満を書いているのに星5といったケースです。こうした食い違いは、特にレビュー数の少ないアプリで平均評価を歪めることがあります。",
+      ),
+      howItWorks: [
+        t(
+          "Merge three public Google Play review datasets from Kaggle (about 225,000 reviews) and keep the text and the star.",
+          "Kaggleで公開されているGoogle Playのレビューデータセット3つ（約225,000件）を結合し、本文と星だけを残します。",
+        ),
+        t(
+          "A pretrained BERT sentiment model predicts 1–5 stars for the first 20,000 reviews.",
+          "学習済みのBERT感情分析モデルが、最初の20,000件それぞれに星1〜5を予測します。",
+        ),
+        t(
+          "Keep only reviews where BERT's star equals the user's star: 12,404 reviews, split 80/10/10.",
+          "BERTの予測とユーザーの星が一致したレビューだけを残します。12,404件を80/10/10に分割しました。",
+        ),
+        t(
+          "Clean the text (stopwords, punctuation, lowercase, stemming) and turn it into word-index sequences.",
+          "本文を整え（ストップワード・句読点の除去、小文字化、ステミング）、単語インデックスの系列に変換します。",
+        ),
+        t(
+          "An RNN-BiLSTM reads the sequence and predicts the star.",
+          "RNN-BiLSTMが系列を読み、星の数を予測します。",
+        ),
+      ],
+      decisions: [
+        {
+          title: t("BERT agreement filter (nlptown multilingual sentiment)", "BERTとの一致によるフィルタ（nlptownの多言語感情分析モデル）"),
+          description: t(
+            "Followed Islam et al. (2023), who reported their best accuracy on the first 20,000 reviews filtered this way. An earlier lexicon filter (VADER polarity vs. star) was dropped.",
+            "最初の20,000件をこの方法で絞り込んだときに最も高い精度が出たと報告したIslam et al.（2023）にならいました。初期に試した辞書ベースのフィルタ（VADERの極性と星の比較）は採用しませんでした。",
+          ),
+        },
+        {
+          title: t("RNN-BiLSTM (vs RNN-LSTM)", "RNN-BiLSTM（RNN-LSTMと比較）"),
+          description: t(
+            "Three RNN layers alternating with two BiLSTM layers, so the model reads each review in both directions. LSTM and CNN variants were also tried.",
+            "RNN 3層とBiLSTM 2層を交互に重ね、レビューを前後両方向から読めるようにしました。LSTMやCNNの構成も試しました。",
+          ),
+        },
+        {
+          title: t("Vocabulary size", "語彙サイズ"),
+          description: t(
+            "The reference setup kept only the 64 most frequent words. I tested 64, 1,000, 5,000 and 10,000, and picked 1,000 for its macro-F1 because the classes are imbalanced.",
+            "参考にした構成では頻出上位64語だけを使っていました。64、1,000、5,000、10,000語を試し、クラスが不均衡なのでマクロF1が最も高い1,000語を選びました。",
+          ),
+        },
+      ],
+      sections: [
+        {
+          id: "evaluation",
+          kicker: t("Evaluation", "評価"),
+          heading: t("Test split, as recorded in the thesis", "テストデータでの結果（論文の記録）"),
+          facts: [
+            {
+              label: t("RNN-BiLSTM, 64 words · test", "RNN-BiLSTM、64語 · テスト"),
+              value: t("77.26% accuracy · 39.17% macro-F1", "精度77.26% · マクロF1 39.17%"),
+            },
+            {
+              label: t("RNN-BiLSTM, 1,000 words · test", "RNN-BiLSTM、1,000語 · テスト"),
+              value: t("80.97% accuracy · 53.45% macro-F1", "精度80.97% · マクロF1 53.45%"),
+            },
+            {
+              label: t("RNN-BiLSTM, 5,000 words · test", "RNN-BiLSTM、5,000語 · テスト"),
+              value: t("81.45% accuracy · 48.23% macro-F1", "精度81.45% · マクロF1 48.23%"),
+            },
+            {
+              label: t("Always predict 5★ · test", "常に星5と予測 · テスト"),
+              value: t("63.1% accuracy (782 of 1,240)", "精度63.1%（1,240件中782件）"),
+            },
+          ],
+          note: t(
+            "All test numbers are on 1,240 reviews that had already passed the BERT filter, so they measure agreement with BERT on easy cases, not detection of mismatched ratings. 63% of that test split is 5★, and 2★ reaches only 21% F1. The 5★ baseline is computed from the thesis's own confusion matrix. The committed notebooks only contain the 64-word run, so the larger-vocabulary results cannot be rerun from the repository as it stands.",
+            "テストの数値はすべて、BERTのフィルタを通過した1,240件で測ったものです。つまり測っているのは簡単なケースでのBERTとの一致度で、食い違う評価を見つける力ではありません。このテストデータの63%は星5で、星2のF1は21%にとどまります。星5のベースラインは論文中の混同行列から計算しました。また、リポジトリのノートブックには語彙64語の実験しか残っていないため、語彙を増やした結果は現状のリポジトリからは再現できません。",
+          ),
+        },
+        {
+          id: "lessons",
+          kicker: t("Lessons", "学び"),
+          heading: t("Where the research design fell short", "研究設計として足りなかった点"),
+          items: [
+            {
+              title: t("The question and the method did not match", "問いと手法が噛み合っていなかった"),
+              description: t(
+                "The thesis opens with a rating attack: an influencer's followers flooding an app with angry one-star reviews. Those reviews say the same thing as their stars, so a filter that looks for text–star mismatches cannot catch them.",
+                "論文の冒頭では、インフルエンサーのフォロワーが怒りの星1レビューを大量に投稿した事例を動機にしていました。しかしそうしたレビューは本文と星が一致しているので、本文と星の食い違いを探す手法では見つけられません。",
+              ),
+            },
+            {
+              title: t("No human check of what is “correct”", "「正しさ」を人が確かめていなかった"),
+              description: t(
+                "Another model decided which ratings were right. No sample was labelled by people, so there was no independent way to know whether the results meant anything.",
+                "どの評価が正しいかを別のモデルが決めていました。人がラベルを付けたサンプルがなく、結果に意味があるかを独立に確かめる手段がありませんでした。",
+              ),
+            },
+            {
+              title: t("The reference paper was followed, not questioned", "参考論文をそのまま踏襲した"),
+              description: t(
+                "Its choices, such as using the first 20,000 rows and a very small vocabulary, were copied before asking whether they fit this problem.",
+                "最初の20,000件を使う、語彙を極端に小さくするといった選択を、この問題に合うかを検討する前にそのまま取り入れていました。",
+              ),
+            },
+            {
+              title: t("The test set was used to choose settings", "設定選びにテストデータを使った"),
+              description: t(
+                "The vocabulary size was picked by its test score, and each setting ran once. A gain of 0.27 points over the reference was called an improvement without any measure of run-to-run variation.",
+                "語彙サイズをテストの成績で選び、各設定は1回ずつしか実行していません。参考論文との差0.27ポイントを、実行ごとのばらつきを測らずに改善と呼んでいました。",
+              ),
+            },
+            {
+              title: t("The conclusions said more than the evidence", "結論が根拠より強かった"),
+              description: t(
+                "The text says the model does not overfit while its own training curves show it does, and results on different data are compared side by side.",
+                "本文では過学習していないと書きながら、自分の学習曲線は過学習を示していました。また、異なるデータでの結果を同じ表で並べて比べていました。",
+              ),
+            },
+            {
+              title: t("The best result cannot be rerun", "最良の結果を再現できない"),
+              description: t(
+                "The run behind the headline number was not saved in the repository, and the thesis gives two different dataset sizes.",
+                "代表値を出した実験がリポジトリに残っておらず、論文中でもデータ件数が2通り書かれています。",
+              ),
+            },
+          ],
+          note: t(
+            "Each point is written up with the code and the thesis page it comes from in Known issues, linked at the top of this page.",
+            "各項目の詳細は、該当するコードと論文のページとともに、このページ上部の「既知の問題」リンク先にまとめています。",
+          ),
+        },
+        {
+          id: "retrospective",
+          kicker: t("Retrospective", "振り返り"),
+          heading: t("Technical fixes", "技術的に直すべき点"),
+          items: [
+            {
+              title: t("The label was circular", "ラベルが循環していた"),
+              description: t(
+                "“Unbiased” meant “agrees with BERT”, so the classifier learned to imitate BERT. Nothing showed that disagreeing with BERT means the star is wrong.",
+                "「バイアスがない」とは「BERTと一致する」という意味だったので、分類器はBERTの真似を学習しただけでした。BERTと一致しないことが星の誤りを意味するという根拠はありませんでした。",
+              ),
+            },
+            {
+              title: t("The target cases were removed", "検出したいケースを取り除いていた"),
+              description: t(
+                "Reviews that disagreed were dropped before the split, so the model never saw the mismatches it was meant to find.",
+                "一致しないレビューを分割の前に削除していたため、モデルは本来見つけるべき食い違いを一度も見ていませんでした。",
+              ),
+            },
+            {
+              title: t("A row-alignment bug in the VADER pipeline", "VADERパイプラインの行ずれバグ"),
+              description: t(
+                "After shuffling, text was read by position but scores were written by label, so polarity landed on the wrong reviews.",
+                "シャッフル後、本文は位置で読み、スコアはラベルで書き込んでいたため、極性スコアが別のレビューに付いていました。",
+              ),
+            },
+            {
+              title: t("Preprocessing threw away signal", "前処理で手がかりを捨てていた"),
+              description: t(
+                "A 64-word vocabulary in the reference setup, and a cleaning step that removed negations (“don't”, “isn't”) and emoji.",
+                "参考構成の語彙は64語で、さらに前処理で否定語（“don't”、“isn't”）や絵文字も消していました。",
+              ),
+            },
+            {
+              title: t("The evaluation was too generous", "評価が甘かった"),
+              description: t(
+                "Checkpoints were chosen on the validation set and only accuracy and F1 were reported. Star ratings are ordinal and imbalanced, and need metrics that reflect that.",
+                "チェックポイントは検証データで選び、報告したのは精度とF1だけでした。星の評価は順序があり不均衡なので、それに合った指標が必要です。",
+              ),
+            },
+          ],
+          note: t(
+            "v2 (planned, not started): a clear definition of rating–text inconsistency; a small human-annotated gold set with inter-annotator agreement; out-of-fold detection with confident learning; ordinal metrics (MAE, QWK) on a held-out test set; and an app-level corrected rating.",
+            "v2（計画中・未着手）：評価と本文の食い違いを明確に定義し、少数の人手アノテーションによるゴールドセットを作って評価者間一致率を測ります。そのうえでconfident learningによるout-of-foldの検出、未使用のテストデータでの順序を考慮した指標（MAE、QWK）、アプリ単位の補正評価に取り組みます。",
+          ),
+        },
+      ],
+      results: [
+        t(
+          "80.97% accuracy and 53.45% macro-F1 on 1,240 BERT-filtered test reviews, against 71% reported by the RNN-LSTM reference (Islam et al., 2023, on their own split).",
+          "BERTで絞り込んだテストレビュー1,240件で精度80.97%、マクロF1 53.45%。参考にしたRNN-LSTM（Islam et al., 2023、別のデータ分割）の報告値は71%でした。",
+        ),
+        t(
+          "A written audit of the original work, kept public with the code, and the plan for v2.",
+          "元の研究の問題点をまとめた振り返りをコードとともに公開し、v2の計画を立てました。",
+        ),
+      ],
+    },
+  },
+  {
     id: "face-to-comic",
     slug: "face-to-comic",
     title: "Face-to-Comic Image Generator",
