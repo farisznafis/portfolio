@@ -61,6 +61,11 @@ export function EducationSection() {
                   <p className="mt-2 font-mono text-xs uppercase tracking-[0.18em] text-accent">
                     {item.meta}
                   </p>
+                  {item.photos.map((photo) => (
+                    <div key={photo.src} className="relative mt-5 aspect-[4/3] overflow-hidden border border-line/60 bg-elevated">
+                      <CoverImage src={photo.src} alt={photo.alt} sizes="(min-width: 768px) 45vw, 90vw" />
+                    </div>
+                  ))}
                 </li>
               ))}
             </ul>

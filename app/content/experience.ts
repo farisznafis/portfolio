@@ -90,6 +90,16 @@ export const experience: ExperienceItem[] = [
       },
     ],
     stack: ["Selenium", "LLM", "Web Scraping"],
+    photos: [
+      {
+        src: "/images/experience/goto-office.jpg",
+        alt: { en: "Standing in front of the Gojek logo at the office", ja: "オフィスのGojekロゴの前で" },
+      },
+      {
+        src: "/images/experience/goto-onboarding.jpg",
+        alt: { en: "Onboarding session on the first day at the office", ja: "オフィス初日のオンボーディング" },
+      },
+    ],
   },
   {
     id: "telkom-data-scientist-intern",
@@ -121,6 +131,12 @@ export const education: EducationItem[] = [
     school: "Universitas Gadjah Mada",
     program: { en: "Computer Science", ja: "コンピュータサイエンス" },
     meta: "GPA 3.83 / 4.00",
+    photos: [
+      {
+        src: "/images/education/ugm-balairung.jpg",
+        alt: { en: "With campus friends in front of the UGM Balairung", ja: "UGMのバライルンの前で大学の仲間と" },
+      },
+    ],
   },
 ];
 

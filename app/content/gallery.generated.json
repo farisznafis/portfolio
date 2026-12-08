@@ -466,6 +466,53 @@
       "featured": false,
       "sortOrder": 21,
       "published": true
+    },
+    {
+      "id": "796988f0-a709-4bfc-b8e5-b4652f26fb4d",
+      "slug": "img-20260321-161535-341",
+      "seriesId": "428875a6-e0d9-4190-ae89-12bd2a91faf1",
+      "storagePath": "gallery/kumamoto/img-20260321-161535-341/36b48c98",
+      "width": 2976,
+      "height": 1674,
+      "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAkAA4BaJZgCdGuAAn5ba1BEAADhnQ6W+XsMDpQ/upjLirc3kNw+8Z0qk20I76lSmoykalRQpFHZHDOJy0eiKJZPZHJUAAA=",
+      "dominantColor": "#6898d8",
+      "alt": {
+        "en": "A riverside walk in Kumamoto under a clear spring sky",
+        "ja": "春の青空の下、熊本の川沿いを歩く"
+      },
+      "exposure": {
+        "aperture": 1.8,
+        "shutter": 0.0032,
+        "iso": 50
+      },
+      "featured": false,
+      "sortOrder": 22,
+      "published": true
+    },
+    {
+      "id": "bebf858f-a07e-4950-baa2-ea0070a39a28",
+      "slug": "img-20260405-143800-137",
+      "seriesId": "428875a6-e0d9-4190-ae89-12bd2a91faf1",
+      "storagePath": "gallery/kumamoto/img-20260405-143800-137/fd6cdc0a",
+      "width": 3968,
+      "height": 2976,
+      "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAQCdASoQAAwAA4BaJZgCdAB8JODAAP7BYgiNIwF936T8Gu+qS6Ig/InbZyrurG9kjFem2SqNWfPMz6E8+R97QbHE57ZGVS7oF5xoEbGAAA==",
+      "dominantColor": "#080808",
+      "alt": {
+        "en": "Kumamoto Castle framed by cherry blossoms",
+        "ja": "桜に縁取られた熊本城"
+      },
+      "takenAt": "2026-04-05T14:37:59",
+      "camera": "Infinix X6853",
+      "exposure": {
+        "aperture": 1.8,
+        "shutter": 0.00143,
+        "iso": 50,
+        "focalLength": 5.89
+      },
+      "featured": false,
+      "sortOrder": 23,
+      "published": true
     }
   ]
 }

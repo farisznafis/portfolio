@@ -7,6 +7,7 @@ import { useLang } from "../../lib/i18n";
 import { getExperience } from "../../lib/content/experience";
 import { gsap, ScrollTrigger } from "../../motion/gsap";
 import { useIntro } from "../Loader";
+import CoverImage from "../ui/CoverImage";
 
 /**
  * Career history as chapters: the left rail pins a giant year that swaps as
@@ -139,6 +140,16 @@ export function ExperienceChapters() {
                     </li>
                   ))}
                 </ul>
+
+                {item.photos.length > 0 && (
+                  <ul className="mt-8 grid max-w-xl grid-cols-2 gap-3">
+                    {item.photos.map((photo) => (
+                      <li key={photo.src} className="relative aspect-[4/3] overflow-hidden border border-line/60 bg-elevated">
+                        <CoverImage src={photo.src} alt={photo.alt} sizes="(min-width: 1024px) 18vw, 45vw" />
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </article>
             ))}
           </div>

@@ -14,7 +14,13 @@ import {
   recognitions,
 } from "../../content/experience";
 import type { Lang } from "../../types/common";
+import type { MomentPhoto } from "../../types/experience";
 import { localized } from "./common";
+
+export type PhotoView = { src: string; alt: string };
+
+const photoViews = (photos: MomentPhoto[] | undefined, lang: Lang): PhotoView[] =>
+  (photos ?? []).map((photo) => ({ src: photo.src, alt: localized(photo.alt, lang) ?? "" }));
 
 /** One experience chapter, resolved for a locale. */
 export type ExperienceView = {
@@ -26,10 +32,11 @@ export type ExperienceView = {
   summary: string;
   points: string[];
   stack: string[];
+  photos: PhotoView[];
 };
 
 export type EducationView = {
-  items: { school: string; program: string; meta: string }[];
+  items: { school: string; program: string; meta: string; photos: PhotoView[] }[];
   recognition: { title: string; meta?: string; points: string[] }[];
   languages: { name: string; level: string }[];
 };
@@ -57,6 +64,7 @@ export function getExperience(lang: Lang): ExperienceView[] {
     summary: localized(item.summary, lang) ?? "",
     points: item.points.map((point) => localized(point, lang) ?? ""),
     stack: item.stack,
+    photos: photoViews(item.photos, lang),
   }));
 }
 
@@ -66,6 +74,7 @@ export function getEducation(lang: Lang): EducationView {
       school: item.school,
       program: localized(item.program, lang) ?? item.school,
       meta: item.meta,
+      photos: photoViews(item.photos, lang),
     })),
     recognition: recognitions.map((item) => ({
       title: localized(item.title, lang) ?? "",

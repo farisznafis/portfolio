@@ -6,6 +6,12 @@
  */
 import type { LocalizedText } from "./common";
 
+/** A photo from that chapter, served from public/. */
+export type MomentPhoto = {
+  src: string;
+  alt: LocalizedText;
+};
+
 export type ExperienceItem = {
   /** Stable identifier — becomes a UUID in Supabase. */
   id: string;
@@ -17,12 +23,14 @@ export type ExperienceItem = {
   summary: LocalizedText;
   points: LocalizedText[];
   stack: string[];
+  photos?: MomentPhoto[];
 };
 
 export type EducationItem = {
   school: string;
   program: LocalizedText;
   meta: string;
+  photos?: MomentPhoto[];
 };
 
 export type CapabilityGroup = {
