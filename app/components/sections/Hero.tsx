@@ -25,7 +25,7 @@ const BASE_PARALLAX = 1;
 const REVEAL_PARALLAX = 1.35;
 const UI_PARALLAX = 0.25;
 const BASE_SCALE = 1.06; // oversize so edges never reveal gaps
-const REVEAL_SCALE = 1.09;
+const REVEAL_SCALE = 1.06;
 
 const INITIAL = -999; // cursor guard: no parallax until the pointer first moves
 

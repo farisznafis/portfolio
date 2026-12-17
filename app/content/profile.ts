@@ -41,7 +41,7 @@ export const heroName = {
  */
 export const heroImages = {
   base: "/images/zaid-portrait-base.png",
-  reveal: "/images/zaid-portrait-reveal.png",
+  reveal: "/images/zaid-portrait-bw.png",
 } as const;
 
 /**
